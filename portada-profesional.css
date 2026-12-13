@@ -153,3 +153,16 @@ nav a.current{font-weight:800}
 @media(prefers-reduced-motion:reduce){
   .hero .btn,nav a{transition:none!important}
 }
+
+
+/* Tercera etapa: directorio institucional de los ocho centros */
+.school-grid{align-items:stretch;gap:20px}
+.school{display:flex;flex-direction:column;min-height:220px;padding:22px;border-radius:18px;border-color:#dce8e1;box-shadow:0 8px 24px rgba(18,52,71,.07)}
+.school:before{height:5px}
+.school .school-num{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#e5f1e9,#f2f7f3);color:#287b68;font-size:.9rem}
+.school h3{font-size:1.08rem;min-height:2.7em;display:flex;align-items:center}
+.school>p{margin-bottom:10px}
+.school-code{display:inline-flex;align-self:flex-start;margin:2px 0 13px;padding:6px 10px;border:1px solid #d9e8df;border-radius:999px;background:#f2f7f3;color:#285f50;font-size:.74rem;font-weight:800;letter-spacing:.025em}
+.school>.btn{align-self:flex-start;margin-top:auto!important;border-radius:9px;font-weight:800}
+.school-photo{border-radius:12px}
+@media(max-width:600px){.school-grid{gap:13px}.school{padding:17px;min-height:205px}.school h3{min-height:0}.school-code{margin-bottom:12px}}
