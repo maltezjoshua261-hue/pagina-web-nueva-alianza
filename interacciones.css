@@ -37,3 +37,38 @@
 .ner-flip:focus-within{outline:2px solid rgba(47,121,107,.35);outline-offset:4px}
 @media(max-width:600px){.ner-carousel-controls{display:none}.ner-carousel-track{gap:13px!important;padding-bottom:16px}.ner-carousel-track>*{flex-basis:min(84vw,340px)}.ner-flip,.ner-flip-inner,.ner-flip-front,.ner-flip-back{min-height:345px}.ner-flip-back{padding:20px}.ner-flip-back p{max-height:165px}}
 @media(prefers-reduced-motion:reduce){.ner-flip-inner,.ner-carousel-track,.ner-carousel-button{transition:none!important;scroll-behavior:auto}}
+
+
+/* Segunda etapa: acabado visual de publicaciones y controles del carrusel */
+.ner-carousel-shell{margin-top:27px}
+.ner-carousel-controls{gap:11px;margin-bottom:14px}
+.ner-carousel-button{width:43px;height:43px;font-size:1.8rem;line-height:1}
+.ner-carousel-track{scroll-padding-inline:4px}
+.ner-carousel-track>*{scroll-snap-stop:normal}
+.ner-flip{min-height:370px}
+.ner-flip-inner,.ner-flip-front,.ner-flip-back{min-height:370px}
+.ner-flip-front{box-shadow:0 8px 22px rgba(18,52,71,.07)}
+.ner-flip-front>img,.ner-flip-front>.school-photo{height:215px;min-height:215px}
+.ner-flip-view{min-height:39px;padding:10px 16px;letter-spacing:.07em}
+.news-card-link{
+  position:relative;
+  padding-bottom:58px;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.news-card-link:after{
+  content:"LEER NOTICIA  ↗";
+  position:absolute;left:19px;bottom:15px;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:34px;padding:7px 13px;border-radius:7px;
+  background:#287b68;color:#fff;font-size:.72rem;font-weight:900;
+  letter-spacing:.055em;
+}
+.news-card-link:hover:after,.news-card-link:focus-visible:after{background:#1d5f52}
+@media(max-width:600px){
+  .ner-carousel-shell{margin-top:20px}
+  .ner-carousel-track{scroll-snap-type:x mandatory}
+  .ner-carousel-track>*{scroll-snap-align:center}
+  .ner-flip,.ner-flip-inner,.ner-flip-front,.ner-flip-back{min-height:350px}
+  .ner-flip-front>img,.ner-flip-front>.school-photo{height:195px;min-height:195px}
+  .news-card-link{padding-bottom:55px}
+}
