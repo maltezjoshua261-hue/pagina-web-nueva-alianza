@@ -1,0 +1,39 @@
+/* Rediseño interactivo NER Nueva Alianza: carruseles y tarjetas 3D */
+.ner-carousel-shell{position:relative;margin-top:24px}
+.ner-carousel-controls{display:flex;justify-content:flex-end;gap:9px;margin:0 0 12px}
+.ner-carousel-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #c9d9d1;border-radius:50%;background:#fff;color:#173B4D;font-size:1.35rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(23,59,77,.08);transition:background .2s,color .2s,transform .2s}
+.ner-carousel-button:hover,.ner-carousel-button:focus-visible{background:#2F796B;color:#fff;transform:translateY(-2px);outline:3px solid rgba(47,121,107,.18);outline-offset:2px}
+.ner-carousel-button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.ner-carousel-track{display:flex!important;flex-wrap:nowrap!important;align-items:stretch;gap:18px!important;overflow-x:auto;overflow-y:hidden;padding:5px 3px 20px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9db9aa transparent}
+.ner-carousel-track>*{flex:0 0 clamp(270px,31vw,350px);min-width:0;scroll-snap-align:start}
+.ner-carousel-track .school{flex-basis:clamp(245px,25vw,290px)}
+.ner-carousel-track .gallery-card{flex-basis:clamp(270px,30vw,340px)}
+.ner-carousel-track .training-card{flex-basis:clamp(270px,28vw,320px)}
+.ner-carousel-track .news-card{flex-basis:clamp(285px,31vw,350px)}
+.ner-carousel-track .gallery-card img{height:220px}
+.ner-flip{position:relative!important;min-height:360px;padding:0!important;border-radius:17px!important;overflow:visible!important;perspective:1200px;isolation:isolate;box-shadow:0 9px 24px rgba(23,59,77,.1)!important;background:transparent!important;border:0!important}
+.ner-flip-inner{position:relative;width:100%;height:100%;min-height:360px;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.2,.75,.25,1);border-radius:17px}
+.ner-flip.is-flipped .ner-flip-inner{transform:rotateY(180deg)}
+.ner-flip-front,.ner-flip-back{position:absolute;inset:0;min-height:360px;border-radius:17px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ner-flip-front{display:flex;flex-direction:column;background:#fff;border:1px solid #dce7e1}
+.ner-flip-front>img,.ner-flip-front>.school-photo{display:block;width:100%;height:205px;min-height:205px;object-fit:cover;margin:0;border-radius:0}
+.ner-flip-front .news-content,.ner-flip-front figcaption{flex:1;padding:18px 19px 62px}
+.ner-flip-front .news-content h3,.ner-flip-front figcaption h3{font-size:1.02rem;line-height:1.35}
+.ner-flip-front .news-content p,.ner-flip-front figcaption p{font-size:.86rem}
+.ner-flip-front .school-num,.ner-flip-front .school h3,.ner-flip-front .school p,.ner-flip-front .school-more,.ner-flip-front>.btn{margin-left:18px;margin-right:18px}
+.ner-flip-front .school-num{margin-top:15px}
+.ner-flip-front>.btn{margin-bottom:15px}
+.ner-flip-back{display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;transform:rotateY(180deg);background-color:#102b3a;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 0 1000px rgba(4,20,33,.78)}
+.ner-flip-back:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,33,.42),rgba(4,20,33,.88));z-index:-1}
+.ner-flip-back small{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#bde5d1;margin-bottom:8px}
+.ner-flip-back h3{font-size:1.2rem;line-height:1.25;color:#fff;margin:0 0 12px}
+.ner-flip-back p{font-size:.91rem;line-height:1.6;color:#f0f5f7;margin:0;max-height:190px;overflow:auto}
+.ner-flip-back .ner-flip-return{align-self:flex-start;margin-top:18px;padding:10px 16px;border:1px solid rgba(255,255,255,.65);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.04em;cursor:pointer}
+.ner-flip-back .ner-flip-return:hover,.ner-flip-back .ner-flip-return:focus-visible{background:#fff;color:#173B4D;outline:2px solid #fff;outline-offset:2px}
+.ner-flip-view{position:absolute;right:15px;bottom:14px;z-index:3;padding:10px 15px;border:0;border-radius:8px;background:#2F796B;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.05em;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.ner-flip-view:hover,.ner-flip-view:focus-visible{background:#245f55;outline:3px solid rgba(47,121,107,.25);outline-offset:2px}
+.ner-flip a,.ner-flip button{position:relative}
+.ner-flip.is-flipped{z-index:2}
+.ner-flip:focus-within{outline:2px solid rgba(47,121,107,.35);outline-offset:4px}
+@media(max-width:600px){.ner-carousel-controls{display:none}.ner-carousel-track{gap:13px!important;padding-bottom:16px}.ner-carousel-track>*{flex-basis:min(84vw,340px)}.ner-flip,.ner-flip-inner,.ner-flip-front,.ner-flip-back{min-height:345px}.ner-flip-back{padding:20px}.ner-flip-back p{max-height:165px}}
+@media(prefers-reduced-motion:reduce){.ner-flip-inner,.ner-carousel-track,.ner-carousel-button{transition:none!important;scroll-behavior:auto}}
