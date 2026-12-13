@@ -279,6 +279,7 @@
   <link rel="stylesheet" href="directorio-centros.css?v=20261213-1">
   <link rel="stylesheet" href="biblioteca-profesional.css?v=20261213-1">
   <link rel="stylesheet" href="indicadores-educativos.css?v=20261213-1">
+  <link rel="stylesheet" href="navegacion-profesional.css?v=20261213-1">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -286,7 +287,7 @@
   <header>
     <div class="navwrap">
       <a class="brand" href="#inicio" aria-label="Inicio NER Nueva Alianza"><div class="seal">NER</div><div><strong>NUEVA ALIANZA</strong><small>Red Educativa</small></div></a>
-      <button class="menu" aria-label="Abrir menú" aria-expanded="false" onclick="const n=document.querySelector('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+      <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion-principal"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">MENÚ</span></button>
       <nav aria-label="Navegación principal">
         <a href="#inicio">Inicio</a><a href="#datos">Datos del NER</a><a href="#nosotros">Quiénes somos</a><a href="#historia">Nuestra historia</a><a href="#centros">Centros educativos</a><a href="#noticias">Noticias</a><a href="#formacion">Formación docente</a><a href="#modalidades">Modalidades</a><a href="#inclusion">Educación inclusiva</a><a href="#recursos-descargas">Recursos y Descargas</a><a href="#biblioteca">Biblioteca digital</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
       </nav>
@@ -776,6 +777,7 @@
       showView();
     })();
   </script>
+  <script src="navegacion-profesional.js?v=20261213-1"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
