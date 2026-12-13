@@ -1,0 +1,47 @@
+/* Directorio profesional de los ocho centros del NER Nueva Alianza.
+   Hoja independiente: no modifica la lógica ni los datos del portal. */
+#centros .container{max-width:1180px}
+#centros .section-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #d7e7dd;border-radius:999px;background:#edf5ef;color:#286b58;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+#centros h2{margin-top:13px;margin-bottom:10px;color:#173b4d;font-size:clamp(1.8rem,3.2vw,2.55rem);letter-spacing:-.035em}
+#centros .intro{max-width:720px;margin-bottom:28px;color:#617673;font-size:1rem}
+#centros .school-grid{gap:20px;align-items:stretch}
+#centros .school-grid .school{display:flex;flex-direction:column;min-height:350px;padding:22px 20px 20px;border:1px solid #dce8e1;border-radius:19px;background:linear-gradient(160deg,#fff 0%,#fbfdfb 100%);box-shadow:0 8px 24px rgba(23,59,77,.075);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#centros .school-grid .school:before{height:6px;background:linear-gradient(90deg,#2f796b,#9bc9aa)}
+#centros .school-grid .school:hover{transform:translateY(-5px);border-color:#b8d4c4;box-shadow:0 16px 34px rgba(23,59,77,.13)}
+#centros .school-grid .school-num{display:grid;place-items:center;width:44px;height:44px;margin:0 0 17px;border:1px solid #d7e9dd;border-radius:13px;background:#eaf4ed;color:#286b58;font-size:.9rem;font-weight:900;letter-spacing:.04em}
+#centros .school-grid .school h3{margin:0 0 8px;color:#173b4d;font-size:1.13rem;line-height:1.3;letter-spacing:-.015em}
+#centros .school-grid .school>p{margin:0 0 13px;color:#71827e;font-size:.84rem}
+#centros .school-grid .school-code{display:inline-flex;align-self:flex-start;margin:0 0 18px;padding:7px 10px;border:1px solid #e0e9e3;border-radius:8px;background:#f3f7f3;color:#345b4d;font-size:.77rem;font-weight:800;letter-spacing:.015em}
+#centros .school-grid .school>.btn{align-self:flex-start;margin-top:auto!important;padding:10px 15px!important;border-radius:10px;font-size:.78rem!important;font-weight:800;box-shadow:0 5px 12px rgba(47,121,107,.15)}
+#centros .school-grid .school-more{margin:0 0 16px;padding-top:13px;border-top:1px solid #e7eee9}
+#centros .school-grid .school-more summary{display:inline-flex;align-items:center;gap:7px;color:#286b58;font-weight:800}
+#centros .school-grid .school-more summary:after{content:"＋";font-size:1rem}
+#centros .school-grid .school-more[open] summary:after{content:"−"}
+#centros .school-grid .school-more p{margin:10px 0 0;color:#60736e;font-size:.84rem;line-height:1.65}
+#centros .school-grid .school-photo{width:calc(100% + 40px);height:180px;min-height:180px;margin:-22px -20px 18px;object-fit:cover;border-radius:18px 18px 0 0}
+#centros .ner-flip-front>.school-photo{width:100%;height:180px;min-height:180px;margin:0;border-radius:18px 18px 0 0}
+#centros .ner-map-section{margin-top:42px;padding:clamp(18px,3vw,30px);border:1px solid #dce8e1;border-radius:22px;background:linear-gradient(145deg,#fff,#f6faf7);box-shadow:0 12px 30px rgba(23,59,77,.08)}
+#centros .ner-map-section h3{color:#173b4d;font-size:clamp(1.2rem,2.5vw,1.55rem)}
+#centros .ner-map-note{max-width:850px;color:#617673;line-height:1.65}
+#centros #nerSchoolsMap{height:460px;border:1px solid #dce8e1;border-radius:16px;box-shadow:0 6px 18px rgba(23,59,77,.08)}
+#centros .ner-map-legend{gap:11px}
+#centros .ner-map-legend a{min-height:62px;padding:12px 14px;border:1px solid #dce8e1;border-radius:12px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+#centros .ner-map-legend a:hover{transform:translateY(-2px);border-color:#8bbba0;box-shadow:0 7px 16px rgba(23,59,77,.08)}
+#centros .ner-map-legend a small{color:#71827e}
+#centros .ner-map-pending{border-left-color:#d5a85b;background:#fbf7ee}
+#centros .ner-carousel-shell{margin-top:8px}
+#centros .ner-carousel-controls{margin-top:2px}
+@media(max-width:900px){
+  #centros .school-grid{gap:15px}
+  #centros .school-grid .school{min-height:330px}
+}
+@media(max-width:600px){
+  #centros .school-grid .school{min-height:0;padding:19px 17px 18px}
+  #centros .school-grid .school-photo{width:calc(100% + 34px);height:170px;min-height:170px;margin:-19px -17px 16px}
+  #centros .ner-flip-front>.school-photo{width:100%;height:170px;min-height:170px;margin:0}
+  #centros #nerSchoolsMap{height:370px}
+  #centros .ner-map-legend{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #centros .school-grid .school,#centros .ner-map-legend a{transition:none}
+}
