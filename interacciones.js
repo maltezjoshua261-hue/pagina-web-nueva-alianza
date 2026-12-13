@@ -84,5 +84,5 @@
 
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhance,{once:true});
   else enhance();
-  window.addEventListener("hashchange",()=>requestAnimationFrame(enhance));
+  window.addEventListener("hashchange",()=>requestAnimationFrame(()=>{enhance();document.querySelectorAll(".ner-carousel-track").forEach(grid=>grid.dispatchEvent(new Event("scroll")));}));
 })();
