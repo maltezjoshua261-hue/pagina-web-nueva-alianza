@@ -1,16 +1,53 @@
 NER NUEVA ALIANZA — PORTAL INSTITUCIONAL
+===========================================
 
-Contenido:
-- index.html: primera versión de la página web.
+Portal oficial del Núcleo Educativo Rural Nueva Alianza,
+ubicado en El Cuá, Jinotega, Nicaragua.
 
-Para probar:
-1. Abre index.html en un navegador.
-2. Para publicarla gratis, crea un repositorio en GitHub llamado ner-nueva-alianza.
-3. Sube index.html a la raíz del repositorio.
-4. En Settings > Pages, selecciona Deploy from a branch, rama main y carpeta /(root), y guarda.
-5. GitHub mostrará la dirección pública del sitio.
+REPOSITORIO Y PUBLICACIÓN
+-------------------------
+Repositorio: maltezjoshua261-hue/pagina-web-nueva-alianza
+Rama de trabajo y publicación: main
+Sitio público:
+https://maltezjoshua261-hue.github.io/pagina-web-nueva-alianza/
 
-Antes de publicar:
-- Sustituir o confirmar textos institucionales.
-- Añadir logotipo oficial y fotografías autorizadas.
-- Añadir teléfono/correo oficial si se desea.
+ESTRUCTURA PRINCIPAL
+--------------------
+- index.html: estructura y contenido principal del portal.
+- portada-profesional.css: presentación de la portada.
+- navegacion-profesional.css / .js: menú y navegación.
+- interacciones.css / .js: carruseles y tarjetas interactivas.
+- directorio-centros.css: presentación del directorio y mapa.
+- biblioteca-profesional.css: estilos de la biblioteca digital.
+- indicadores-educativos.css: presentación de indicadores y niveles.
+- pie-institucional.css: pie de página.
+- imagenes/: fotografías institucionales y educativas.
+- materiales-inclusion/: recursos educativos complementarios.
+- robots.txt y sitemap.xml: archivos auxiliares para buscadores.
+
+FUNCIONES DEL PORTAL
+--------------------
+- Información institucional y reseña histórica.
+- Directorio de los ocho centros educativos del NER.
+- Mapa de centros educativos.
+- Noticias, galería y formación docente.
+- Modalidades educativas y educación inclusiva.
+- Biblioteca digital con materiales publicados.
+- Indicadores educativos y datos de cobertura.
+- Información de contacto institucional.
+
+MANTENIMIENTO SEGURO
+--------------------
+1. Realizar los cambios en la rama main de este repositorio.
+2. Antes de editar, revisar el archivo y conservar el contenido y las funciones existentes.
+3. No reemplazar ni eliminar fotografías, publicaciones, enlaces o secciones sin autorización.
+4. No modificar la configuración ni los datos de Supabase al trabajar en el diseño del portal.
+5. Después de cada cambio, comprobar los archivos afectados y probar el sitio publicado.
+6. Mantener actualizados los parámetros de versión de CSS y JavaScript cuando se cambien esos archivos, para evitar contenido en caché.
+
+PUBLICACIÓN
+-----------
+El sitio está publicado mediante GitHub Pages desde este repositorio.
+Los cambios confirmados en main se publican a través del proceso de GitHub Pages.
+
+Este archivo describe la estructura del portal; no contiene credenciales ni claves privadas.
