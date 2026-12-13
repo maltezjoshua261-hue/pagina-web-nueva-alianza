@@ -1,0 +1,71 @@
+/* Etapa 7 · Pie de página institucional NER Nueva Alianza */
+.institutional-footer{
+  position:relative;
+  overflow:hidden;
+  padding:54px 22px 20px;
+  color:#eaf2f0;
+  background:linear-gradient(135deg,#102f40 0%,#173b4d 58%,#205c58 100%);
+}
+.institutional-footer:before{
+  content:"";
+  position:absolute;
+  width:340px;height:340px;
+  right:-150px;top:-190px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02);
+  pointer-events:none;
+}
+.institutional-footer .footer-inner{position:relative;z-index:1;max-width:1100px;margin:auto}
+.institutional-footer .footer-main{
+  display:grid;
+  grid-template-columns:1.35fr .85fr 1fr;
+  gap:42px;
+  padding-bottom:38px;
+}
+.institutional-footer .footer-mark{display:flex;align-items:center;gap:13px}
+.institutional-footer .footer-seal{
+  flex:0 0 48px;width:48px;height:48px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:14px;display:grid;place-items:center;
+  color:#fff;font-weight:900;letter-spacing:-.04em;
+  background:rgba(255,255,255,.08);
+}
+.institutional-footer .footer-mark strong{display:block;color:#fff;font-size:1rem;letter-spacing:.06em}
+.institutional-footer .footer-mark span{display:block;margin-top:3px;color:#c4d8d3;font-size:.78rem}
+.institutional-footer .footer-brand>p{
+  max-width:360px;margin:18px 0 0;
+  color:#c8d8d8;font-size:.9rem;line-height:1.8;
+}
+.institutional-footer .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.institutional-footer .footer-column h2{
+  margin:0 0 8px;color:#fff;font-size:.9rem;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.institutional-footer .footer-column a,
+.institutional-footer .footer-column p{
+  margin:0;color:#c8d8d8;font-size:.86rem;line-height:1.65;
+}
+.institutional-footer .footer-column a{transition:color .2s,transform .2s}
+.institutional-footer .footer-column a:hover,
+.institutional-footer .footer-column a:focus{color:#fff;text-decoration:underline;text-underline-offset:4px;transform:translateX(2px)}
+.institutional-footer .footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding-top:18px;border-top:1px solid rgba(255,255,255,.17);
+}
+.institutional-footer .footer-bottom small{color:#b6c9c9;font-size:.78rem}
+.institutional-footer .footer-bottom a{color:#fff;font-size:.82rem;font-weight:700}
+.institutional-footer a:focus-visible{outline:2px solid #e6c27a;outline-offset:4px;border-radius:3px}
+@media(max-width:760px){
+  .institutional-footer{padding:42px 20px 18px}
+  .institutional-footer .footer-main{grid-template-columns:1fr 1fr;gap:30px 24px}
+  .institutional-footer .footer-brand{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .institutional-footer .footer-main{grid-template-columns:1fr;gap:25px}
+  .institutional-footer .footer-brand{grid-column:auto}
+  .institutional-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .institutional-footer .footer-column a{transition:none}
+}
