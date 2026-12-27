@@ -44,16 +44,18 @@ nav a{
 }
 nav a.current{font-weight:800}
 .hero{
-  min-height:650px;
+  min-height:clamp(620px,78vh,760px);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  background-color:#10172b;
   background-image:
-    linear-gradient(90deg,rgba(8,31,48,.88) 0%,rgba(8,31,48,.69) 48%,rgba(8,31,48,.22) 100%),
-    linear-gradient(0deg,rgba(8,31,48,.45),transparent 52%),
+    linear-gradient(90deg,rgba(10,18,42,.86) 0%,rgba(10,18,42,.66) 46%,rgba(10,18,42,.18) 100%),
+    linear-gradient(0deg,rgba(10,18,42,.42),transparent 55%),
     url("imagenes/fondo.jpg.png");
-  background-position:center,center,center 46%;
-  background-size:cover;
+  background-position:center,center,56% center;
+  background-size:cover,cover,cover;
+  background-repeat:no-repeat;
 }
 .hero-inner{
   width:100%;
@@ -135,7 +137,7 @@ nav a.current{font-weight:800}
   .navwrap{min-height:70px;padding:10px 18px}
   .hero{
     min-height:0;
-    background-position:center,center,58% center;
+    background-position:center,center,60% center;
   }
   .hero-inner{padding:105px 21px 35px}
   .hero h1{font-size:clamp(2.8rem,13vw,4.1rem);margin:21px 0 16px}
