@@ -51,7 +51,7 @@ nav a.current{font-weight:800}
   background-image:
     linear-gradient(90deg,rgba(8,31,48,.88) 0%,rgba(8,31,48,.69) 48%,rgba(8,31,48,.22) 100%),
     linear-gradient(0deg,rgba(8,31,48,.45),transparent 52%),
-    url("imagenes/portada-ner-nueva-alianza.webp");
+    url("imagenes/fondo.jpg.png");
   background-position:center,center,center 46%;
   background-size:cover;
 }
