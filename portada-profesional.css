@@ -696,3 +696,80 @@ button,
 @media(prefers-reduced-motion:reduce){
   .btn,button,.ner-carousel-button{transition:none!important}
 }
+
+
+/* Ajuste móvil: evitar que el documento se desborde lateralmente al desplazarse.
+   Se conserva el scroll vertical y el desplazamiento horizontal interno de carruseles. */
+html{
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+main,.page-view,.page-view.active,main section,
+.container,.navwrap,.hero,.hero-inner,
+.institutional-footer,.institutional-footer .footer-inner,
+.ner-carousel-shell{
+  min-width:0;
+  max-width:100%;
+}
+img,video,iframe,svg{
+  max-width:100%;
+}
+.ner-carousel-shell{
+  width:100%;
+  overflow:hidden;
+}
+.ner-carousel-track{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:900px){
+  nav{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+  }
+}
+@media(max-width:600px){
+  html,body{
+    width:100%;
+    max-width:100%;
+  }
+  main section{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  .home-access,.cover-contact,.contact-grid,
+  .news-grid,.training-grid,.school-grid,
+  .gallery-grid,.resource-links{
+    min-width:0;
+    max-width:100%;
+  }
+  .whatsapp-float,.facebook-float{
+    max-width:calc(100vw - 28px);
+  }
+  /* En pantallas táctiles las tarjetas no deben quedar desplazadas al tocar. */
+  .school:hover,.news-card-link:hover,.calendar-news-card:hover,
+  .gallery-card:hover img,.training-card:hover,
+  .home-access-card:hover,.home-access-card:focus-visible{
+    transform:none;
+  }
+  .training-card:active{
+    transform:none;
+  }
+  .ner-flip,.ner-flip-inner,.ner-flip-front,.ner-flip-back{
+    max-width:100%;
+  }
+}
+@supports not (overflow:clip){
+  html,body{overflow-x:hidden}
+}
