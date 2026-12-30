@@ -142,3 +142,40 @@
     document.querySelectorAll(".ner-carousel-track").forEach(grid=>grid.dispatchEvent(new Event("scroll")));
   }));
 })();
+
+
+/* Accesibilidad: controles de texto y contraste, independientes de la navegación. */
+(function(){
+  "use strict";
+  const root=document.documentElement;
+  const key="ner-a11y-preferences";
+  const buttons=()=>document.querySelectorAll("[data-a11y]");
+  let state={scale:1,contrast:false};
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||"null");
+    if(saved&&[0.9,1,1.1,1.2].includes(saved.scale))state.scale=saved.scale;
+    if(saved&&typeof saved.contrast==="boolean")state.contrast=saved.contrast;
+  }catch(_){}
+  function apply(){
+    root.dataset.textScale=String(state.scale);
+    root.classList.toggle("ner-high-contrast",state.contrast);
+    document.querySelectorAll('[data-a11y="contrast"]').forEach(button=>{
+      button.setAttribute("aria-pressed",String(state.contrast));
+      button.setAttribute("aria-label",state.contrast?"Desactivar alto contraste":"Activar alto contraste");
+    });
+    try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}
+  }
+  document.addEventListener("click",event=>{
+    const button=event.target.closest("[data-a11y]");
+    if(!button)return;
+    switch(button.dataset.a11y){
+      case "increase": state.scale=Math.min(1.2,Math.round((state.scale+0.1)*10)/10);break;
+      case "decrease": state.scale=Math.max(0.9,Math.round((state.scale-0.1)*10)/10);break;
+      case "contrast": state.contrast=!state.contrast;break;
+      case "reset": state={scale:1,contrast:false};break;
+      default:return;
+    }
+    apply();
+  });
+  apply();
+})();
