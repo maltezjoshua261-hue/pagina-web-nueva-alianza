@@ -773,3 +773,34 @@ img,video,iframe,svg{
 @supports not (overflow:clip){
   html,body{overflow-x:hidden}
 }
+
+
+/* Accesos sociales independientes: permanecen anclados al viewport al desplazarse. */
+.facebook-float,
+.whatsapp-float{
+  position:fixed!important;
+  z-index:950!important;
+  margin:0!important;
+  flex-shrink:0;
+  align-self:auto;
+  scroll-behavior:auto;
+}
+.facebook-float{
+  right:218px!important;
+  bottom:22px!important;
+  top:auto!important;
+  left:auto!important;
+}
+.whatsapp-float{
+  right:22px!important;
+  bottom:22px!important;
+  top:auto!important;
+  left:auto!important;
+}
+@media(max-width:600px){
+  .facebook-float{right:82px!important;bottom:14px!important;}
+  .whatsapp-float{right:14px!important;bottom:14px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .facebook-float,.whatsapp-float{transition:none!important;}
+}
