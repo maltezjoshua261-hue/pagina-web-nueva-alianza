@@ -117,6 +117,24 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhance,{once:true});
   else enhance();
+
+  /* Retira el CTA antiguo si algún script o caché lo vuelve a insertar en la tarjeta de bachilleres. */
+  function cleanBachilleresCard(){
+    const card=document.querySelector('#noticias .news-grid a.news-card-link[href="#bachilleres-2026"]');
+    if(!card)return;
+    card.querySelectorAll("button,a,span,div").forEach(node=>{
+      if(node===card)return;
+      const label=(node.textContent||"").replace(/[↗→➜›»]/g,"").trim().toLocaleLowerCase("es");
+      if(/^leer noticia(?: completa)?$/.test(label))node.remove();
+    });
+  }
+  cleanBachilleresCard();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",cleanBachilleresCard,{once:true});
+  const bachilleresObserver=new MutationObserver(cleanBachilleresCard);
+  const watchBachilleres=()=>{const card=document.querySelector('#noticias .news-grid a.news-card-link[href="#bachilleres-2026"]');if(card)bachilleresObserver.observe(card,{childList:true,subtree:true,characterData:true});};
+  watchBachilleres();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watchBachilleres,{once:true});
+
   window.addEventListener("hashchange",()=>requestAnimationFrame(()=>{
     enhance();
     document.querySelectorAll(".ner-carousel-track").forEach(grid=>grid.dispatchEvent(new Event("scroll")));
