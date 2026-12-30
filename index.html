@@ -137,6 +137,8 @@
     .news-card-link>img{order:2;display:block;width:100%;height:220px!important;object-fit:cover}
     .news-card-link .news-content small{order:3;display:block;padding:15px 17px 17px;background:#f4f8f5;border-top:1px solid var(--line);color:var(--green);font-size:.82rem;letter-spacing:.045em}
     .news-card-link .news-content p,.news-card-link .news-content strong{display:none!important}
+    /* Refuerzo: ocultar cualquier CTA antiguo o dinámico dentro de tarjetas de Noticias. */
+    #noticias .news-grid .news-card-link button,#noticias .news-grid .news-card-link .btn,#noticias .news-grid .news-card-link [class*="cta"],#noticias .news-grid .news-card-link [class*="read-more"],#noticias .news-grid .news-card-link [class*="leer-noticia"]{display:none!important}
     .news-card-link .news-content small:after{content:"NER NUEVA ALIANZA";display:block;color:var(--navy);font-size:.76rem;font-weight:800;margin-top:3px}
     /* Carrusel continuo de noticias: tarjetas horizontales, avance suave y una a una. */
     .news-grid.ner-carousel-track{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:7px 3px 19px;scroll-behavior:smooth;overscroll-behavior-x:contain}
@@ -895,6 +897,6 @@
       window.setTimeout(resizeMap,250);
     })();
   </script>
-  <script src="interacciones.js?v=20261229-3" defer></script>
+  <script src="interacciones.js?v=20261229-4" defer></script>
 </body>
 </html>
