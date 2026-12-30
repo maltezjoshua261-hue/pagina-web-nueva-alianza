@@ -56,6 +56,7 @@
   function createFlip(card){
     /* Las tarjetas con enlaces internos deben conservar la navegación del portal. */
     if(card.dataset.nerFlip==="ready"||!card.querySelector("img"))return;
+    if(card.matches(".training-card-link"))return;
     if(card.matches(".training-card")&&card.querySelector('a[href^="#"]'))return;
     card.dataset.nerFlip="ready";
     card.classList.add("ner-flip");
