@@ -72,3 +72,54 @@
   .ner-flip-front>img,.ner-flip-front>.school-photo{height:195px;min-height:195px}
   .news-card-link{padding-bottom:55px}
 }
+
+
+/* Controles de accesibilidad institucional */
+.ner-accessibility{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  padding:7px 10px;border:1px solid #cfe4f1;border-radius:12px;
+  background:rgba(239,248,255,.96);flex-wrap:wrap;
+}
+.ner-accessibility-label{
+  color:#164b70;font-size:.62rem;font-weight:900;letter-spacing:.09em;
+  padding:0 5px;
+}
+.ner-accessibility button{
+  min-width:36px;min-height:34px;padding:5px 9px;border:1px solid #a9d5ed;
+  border-radius:8px;background:#fff;color:#164b70;font:inherit;
+  font-size:.82rem;font-weight:900;cursor:pointer;
+}
+.ner-accessibility button:hover,
+.ner-accessibility button:focus-visible{
+  outline:3px solid rgba(40,126,170,.25);outline-offset:2px;
+  background:#dff2ff;
+}
+.ner-accessibility button[aria-pressed="true"]{
+  color:#fff;background:#164b70;border-color:#164b70;
+}
+html[data-text-scale="0.9"]{font-size:90%}
+html[data-text-scale="1"]{font-size:100%}
+html[data-text-scale="1.1"]{font-size:110%}
+html[data-text-scale="1.2"]{font-size:120%}
+html.ner-high-contrast{
+  filter:contrast(1.22);
+}
+html.ner-high-contrast body{
+  color:#101820!important;background:#fff!important;
+}
+html.ner-high-contrast a{ text-decoration:underline;text-underline-offset:3px}
+html.ner-high-contrast :focus-visible{
+  outline:3px solid #000!important;outline-offset:3px!important;
+}
+@media(max-width:1100px){
+  .ner-accessibility{width:100%;justify-content:flex-start;margin-top:9px}
+}
+@media(max-width:600px){
+  .ner-accessibility{gap:7px;padding:8px}
+  .ner-accessibility-label{flex-basis:100%}
+  .ner-accessibility button{min-width:40px;min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .ner-accessibility *{transition:none!important;animation:none!important}
+}
