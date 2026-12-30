@@ -1279,3 +1279,62 @@ img,video,iframe,svg{
   }
   #noticias .calendar-news-card:first-child .calendar-news-footer{order:4}
 }
+
+
+/* NOTICIAS · Rosado visible en títulos y subtítulos; detalle en blanco legible. */
+#noticias .news-grid>.news-card-link .news-content h3,
+#noticias .news-grid>.calendar-news-card .calendar-news-title,
+#noticias .news-grid>.calendar-news-card:first-child .calendar-news-title{
+  color:#d85b91!important;
+}
+#noticias .news-grid>.news-card-link .news-content small,
+#noticias .news-grid>.news-card-link .news-content small:after,
+#noticias .news-grid>.calendar-news-card .calendar-news-footer strong,
+#noticias .news-grid>.calendar-news-card .calendar-news-footer span{
+  color:#d85b91!important;
+}
+/* Al abrir una publicación: encabezado y bajada rosados; cuerpo blanco sobre panel oscuro. */
+#vocacion-productiva>.container>.section-kicker,
+#encuentros-familias>.container>.section-kicker,
+#bono-bachilleres-2026>.container>.section-kicker,
+#bachilleres-2026>.container>.section-kicker,
+#inauguracion-nueva-alianza-2021>.container>.section-kicker,
+#sexto-grado-2026>.container>.section-kicker,
+#educacion-inicial-2026>.container>.section-kicker,
+#fechas-ciclo-escolar-2027>.container>.section-kicker,
+#vocacion-productiva>.container>.intro,
+#encuentros-familias>.container>.intro,
+#bono-bachilleres-2026>.container>.intro,
+#bachilleres-2026>.container>.intro,
+#inauguracion-nueva-alianza-2021>.container>.intro,
+#sexto-grado-2026>.container>.intro,
+#educacion-inicial-2026>.container>.intro,
+#fechas-ciclo-escolar-2027>.container>.intro{
+  color:#d85b91!important;
+}
+#vocacion-productiva .training-panel,
+#encuentros-familias .training-panel,
+#bono-bachilleres-2026 .training-panel,
+#bachilleres-2026 .training-panel,
+#inauguracion-nueva-alianza-2021 .training-panel,
+#sexto-grado-2026 .training-panel,
+#educacion-inicial-2026 .training-panel,
+#fechas-ciclo-escolar-2027 .training-panel{
+  color:#fff!important;
+  background:linear-gradient(145deg,#173b4d,#102b3a)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 12px 30px rgba(16,43,58,.18)!important;
+}
+#vocacion-productiva .training-panel p,
+#encuentros-familias .training-panel p,
+#bono-bachilleres-2026 .training-panel p,
+#bachilleres-2026 .training-panel p,
+#inauguracion-nueva-alianza-2021 .training-panel p,
+#sexto-grado-2026 .training-panel p,
+#educacion-inicial-2026 .training-panel p,
+#fechas-ciclo-escolar-2027 .training-panel p,
+#fechas-ciclo-escolar-2027 .training-panel li,
+#fechas-ciclo-escolar-2027 .training-panel li strong{
+  color:#fff!important;
+}
+#inauguracion-nueva-alianza-2021>.container>.about-subtitle{color:#d85b91!important;}
