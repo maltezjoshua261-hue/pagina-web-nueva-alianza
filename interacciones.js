@@ -39,6 +39,25 @@
     grid.addEventListener("scroll",update,{passive:true});
     window.addEventListener("resize",update);
     requestAnimationFrame(update);
+
+    /* Solo Noticias avanza automáticamente, una tarjeta por vez, hacia la izquierda. */
+    if(grid.matches(".news-grid")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      let paused=false;
+      const advance=()=>{
+        if(paused||document.hidden||!grid.clientWidth)return;
+        const max=Math.max(0,grid.scrollWidth-grid.clientWidth);
+        if(max<=3)return;
+        const first=grid.firstElementChild;
+        const gap=parseFloat(getComputedStyle(grid).columnGap)||18;
+        if(grid.scrollLeft>=max-8)grid.scrollTo({left:0,behavior:"smooth"});
+        else grid.scrollBy({left:(first?first.getBoundingClientRect().width:step())+gap,behavior:"smooth"});
+      };
+      grid.addEventListener("mouseenter",()=>{paused=true;});
+      grid.addEventListener("mouseleave",()=>{paused=false;});
+      grid.addEventListener("focusin",()=>{paused=true;});
+      grid.addEventListener("focusout",event=>{if(!grid.contains(event.relatedTarget))paused=false;});
+      window.setInterval(advance,3800);
+    }
   }
 
   function cardText(card){
