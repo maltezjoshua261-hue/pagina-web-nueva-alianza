@@ -348,7 +348,7 @@ nav a.current{font-weight:800}
   text-transform:uppercase;
 }
 #noticias .news-content h3{
-  color:#173b4d;
+  color:#d85b91;
   font-size:1.02rem;
   line-height:1.4;
 }
@@ -981,6 +981,7 @@ img,video,iframe,svg{
 #noticias .news-card-link .news-content h3,
 #noticias .calendar-news-title{
   padding:18px 19px 13px;
+  color:#d85b91;
   font-size:1.02rem;
   line-height:1.4;
   letter-spacing:0;
