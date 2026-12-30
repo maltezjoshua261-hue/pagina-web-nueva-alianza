@@ -168,3 +168,106 @@ nav a.current{font-weight:800}
 .school>.btn{align-self:flex-start;margin-top:auto!important;border-radius:9px;font-weight:800}
 .school-photo{border-radius:12px}
 @media(max-width:600px){.school-grid{gap:13px}.school{padding:17px;min-height:205px}.school h3{min-height:0}.school-code{margin-bottom:12px}}
+
+
+/* Portada institucional: jerarquía visual y accesos de la comunidad NER */
+.topbar{
+  padding-left:max(4%,calc((100% - 1280px)/2));
+  padding-right:max(4%,calc((100% - 1280px)/2));
+  font-size:.78rem;
+}
+.home-access{
+  position:relative;
+  z-index:2;
+  width:min(1280px,calc(100% - 56px));
+  margin:0 auto 28px;
+  padding:22px 24px;
+  display:grid;
+  grid-template-columns:1.25fr repeat(4,minmax(0,1fr));
+  gap:12px;
+  align-items:stretch;
+  color:#173b4d;
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:18px;
+  box-shadow:0 18px 48px rgba(5,22,37,.24);
+}
+.home-access-heading{
+  align-self:center;
+  padding:4px 14px 4px 2px;
+}
+.home-access-heading>span{
+  color:#287b68;
+  font-size:.68rem;
+  font-weight:900;
+  letter-spacing:.13em;
+}
+.home-access-heading h2{
+  margin:6px 0 5px;
+  color:#123447;
+  font-size:clamp(1.08rem,1.6vw,1.38rem);
+  line-height:1.18;
+}
+.home-access-heading p{
+  margin:0;
+  color:#61757b;
+  font-size:.78rem;
+  line-height:1.5;
+}
+.home-access-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  padding:14px 13px;
+  border:1px solid #e0eae4;
+  border-radius:13px;
+  background:linear-gradient(150deg,#fff,#f3f8f5);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.home-access-card:hover,.home-access-card:focus-visible{
+  transform:translateY(-3px);
+  border-color:#9fc4ae;
+  box-shadow:0 9px 22px rgba(18,52,71,.1);
+  outline:0;
+}
+.home-access-card>span{
+  display:grid;
+  place-items:center;
+  width:35px;height:35px;
+  margin-bottom:3px;
+  border-radius:10px;
+  background:#e5f1e9;
+  font-size:1.12rem;
+}
+.home-access-card strong{
+  color:#123447;
+  font-size:.83rem;
+  line-height:1.25;
+}
+.home-access-card small{
+  color:#687d7a;
+  font-size:.7rem;
+  line-height:1.35;
+}
+@media(max-width:1000px){
+  .home-access{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .home-access-heading{grid-column:1/-1;padding:0 0 5px}
+}
+@media(max-width:700px){
+  .topbar{padding:7px 15px}
+  .home-access{
+    width:calc(100% - 34px);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    padding:15px;
+    margin-bottom:18px;
+  }
+  .home-access-heading{grid-column:1/-1}
+  .home-access-card{padding:12px 10px}
+  .home-access-card strong{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-access-card{transition:none}
+}
