@@ -11,6 +11,8 @@
   ];
 
   function createCarousel(grid){
+    /* Noticias se presenta como portada editorial en cuadrícula vertical, no como carrusel. */
+    if(grid.closest("#noticias"))return;
     if(grid.dataset.nerCarousel==="ready"||grid.children.length<2)return;
     grid.dataset.nerCarousel="ready";
     grid.classList.add("ner-carousel-track");
