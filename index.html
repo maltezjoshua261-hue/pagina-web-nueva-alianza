@@ -819,7 +819,7 @@
       function showView(){
         const requested = (window.location.hash || "#inicio").slice(1);
         const target = views.find(view => view.id === requested) || views.find(view => view.id === "inicio");
-        views.forEach(view => view.classList.toggle("active", view === target));
+        views.forEach(view => view.classList.toggle("active", view === target || (target.id === "inicio" && view.id === "noticias")));
         if(nav) nav.querySelectorAll("a").forEach(link => link.classList.toggle("current", link.hash === "#" + target.id));
         if(nav) nav.classList.remove("open");
         if(menu) menu.setAttribute("aria-expanded", "false");
