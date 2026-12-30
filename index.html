@@ -131,6 +131,17 @@
     .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .news-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(23,59,77,.045)}
     .news-card-link{display:block;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}.news-card-link:hover,.news-card-link:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,59,77,.13);outline-offset:4px}.news-card-link .news-content p{margin-top:8px}
+    /* Carrusel continuo de noticias: tarjetas horizontales, avance suave y una a una. */
+    .news-grid.ner-carousel-track{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:7px 3px 19px;scroll-behavior:smooth;overscroll-behavior-x:contain}
+    .news-grid.ner-carousel-track::-webkit-scrollbar{display:none}
+    .news-grid.ner-carousel-track>.calendar-news-card,.news-grid.ner-carousel-track>.news-card{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start}
+    .ner-carousel-shell:has(>.news-grid){position:relative;width:100%}
+    .ner-carousel-shell:has(>.news-grid)>.ner-carousel-controls{display:flex;justify-content:flex-end;gap:9px;margin:0 2px 9px}
+    .ner-carousel-shell:has(>.news-grid) .ner-carousel-button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(23,59,77,.08);transition:background .2s,color .2s,transform .2s}
+    .ner-carousel-shell:has(>.news-grid) .ner-carousel-button:hover:not(:disabled){background:var(--green);color:#fff;transform:translateY(-2px)}
+    .ner-carousel-shell:has(>.news-grid) .ner-carousel-button:disabled{opacity:.35;cursor:not-allowed}
+    @media(max-width:900px){.news-grid.ner-carousel-track>.calendar-news-card,.news-grid.ner-carousel-track>.news-card{flex-basis:calc((100% - 18px)/2)}}
+    @media(max-width:600px){.news-grid.ner-carousel-track>.calendar-news-card,.news-grid.ner-carousel-track>.news-card{flex-basis:86%}}
     .news-placeholder{height:150px;background:linear-gradient(135deg,#DCEAE5,#E7F1EB);display:grid;place-items:center;color:#426B65;font-size:2.2rem}
     .news-content{padding:20px}
     .news-content small{color:var(--green);font-weight:800;text-transform:uppercase;font-size:.7rem;letter-spacing:.1em}
@@ -877,6 +888,6 @@
       window.setTimeout(resizeMap,250);
     })();
   </script>
-  <script src="interacciones.js?v=20261229-1" defer></script>
+  <script src="interacciones.js?v=20261229-2" defer></script>
 </body>
 </html>
