@@ -98,3 +98,25 @@
 .institutional-footer .footer-bottom small{color:#315f7c}
 .institutional-footer .footer-bottom a{color:#164b70}
 .institutional-footer a:focus-visible{outline-color:#d85b91}
+
+
+/* Corrección definitiva de color del pie: prioridad sobre estilos anteriores. */
+footer.institutional-footer{
+  background:linear-gradient(135deg,#e5f5ff 0%,#cceaff 55%,#addcf7 100%) !important;
+  background-color:#cceaff !important;
+  color:#164b70 !important;
+  border-top:5px solid #d85b91 !important;
+}
+footer.institutional-footer .footer-inner,
+footer.institutional-footer .footer-main,
+footer.institutional-footer .footer-bottom{
+  background:transparent !important;
+}
+footer.institutional-footer .footer-mark strong,
+footer.institutional-footer .footer-bottom a{color:#164b70 !important;}
+footer.institutional-footer .footer-mark span,
+footer.institutional-footer .footer-brand>p,
+footer.institutional-footer .footer-column a,
+footer.institutional-footer .footer-column p,
+footer.institutional-footer .footer-bottom small{color:#315f7c !important;}
+footer.institutional-footer .footer-column h2{color:#d85b91 !important;}
