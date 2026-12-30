@@ -78,3 +78,115 @@
 @media(prefers-reduced-motion:reduce){
   #datos .coverage-card{scroll-behavior:auto}
 }
+
+
+/* Indicadores institucionales · presentación ejecutiva y datos verificables. */
+#datos .ner-stats-grid{
+  position:relative;
+  gap:16px;
+  margin-top:34px;
+}
+#datos .ner-stats-grid:before{
+  content:"PANORAMA INSTITUCIONAL · DATOS ESTRUCTURALES";
+  grid-column:1/-1;
+  display:block;
+  margin:0 0 1px;
+  color:#287eaa;
+  font-size:.68rem;
+  font-weight:950;
+  letter-spacing:.16em;
+}
+#datos .ner-stat{
+  position:relative;
+  min-height:205px;
+  padding:23px 21px 22px;
+  overflow:hidden;
+  border:1px solid #dceaf2;
+  border-radius:17px;
+  background:linear-gradient(145deg,#fff 0%,#f5fafd 100%);
+  box-shadow:0 9px 25px rgba(22,75,112,.065);
+}
+#datos .ner-stat:after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:3px;
+  background:linear-gradient(90deg,#287eaa,#6bb6cf,#d85b91);
+  opacity:.85;
+}
+#datos .ner-stat-icon{
+  width:43px;
+  height:43px;
+  margin-bottom:17px;
+  border:1px solid #dcecf5;
+  border-radius:13px;
+  background:#edf6fb;
+}
+#datos .ner-stat strong{
+  margin-bottom:5px;
+  color:#164b70;
+  font-size:clamp(1.7rem,2.5vw,2.15rem);
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+#datos .ner-stat h3{
+  margin-bottom:8px;
+  color:#244f69;
+  font-size:.94rem;
+  font-weight:850;
+}
+#datos .ner-stat p{
+  color:#627989;
+  font-size:.83rem;
+  line-height:1.6;
+}
+#datos .coverage-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:46px;
+  color:#164b70;
+  font-size:1.42rem;
+  font-weight:900;
+}
+#datos .coverage-heading:before{
+  content:"";
+  width:5px;
+  height:25px;
+  border-radius:8px;
+  background:#d85b91;
+}
+#datos .coverage-card{
+  border-color:#dceaf2;
+  border-radius:17px;
+  background:linear-gradient(150deg,#fff,#f5fafd);
+  box-shadow:0 8px 23px rgba(22,75,112,.055);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#datos .coverage-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 28px rgba(22,75,112,.1);
+}
+#datos .coverage-card:before{
+  background:linear-gradient(180deg,#287eaa,#d85b91);
+}
+#datos .coverage-range{color:#287eaa}
+#datos .coverage-note{
+  border-color:#dceaf2;
+  background:#f1f7fb;
+  color:#526d7e;
+  line-height:1.65;
+}
+@media(max-width:900px){
+  #datos .ner-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  #datos .ner-stats-grid{gap:12px;margin-top:26px}
+  #datos .ner-stat{min-height:185px;padding:18px 15px}
+  #datos .ner-stat strong{font-size:1.7rem}
+  #datos .ner-stat h3{font-size:.86rem}
+  #datos .ner-stat p{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #datos .ner-stat,#datos .coverage-card{transition:none!important}
+}
