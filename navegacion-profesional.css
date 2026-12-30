@@ -93,3 +93,163 @@ nav a:focus-visible{outline:3px solid #D5A85B;outline-offset:3px;border-radius:4
 @media(prefers-reduced-motion:reduce){
   .menu{transition:none}
 }
+
+
+/* Adaptación móvil integral NER Nueva Alianza.
+   Se añade al final para que tenga prioridad sobre estilos anteriores. */
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+.container,.page-view,.page-view>*,main,main section,.navwrap,.hero-inner,.footer-inner{min-width:0;max-width:100%}
+p,h1,h2,h3,h4,small,a{overflow-wrap:anywhere}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#nerSchoolsMap{max-width:100%}
+
+@media(max-width:1100px){
+  header{z-index:100}
+  header .navwrap{width:100%;gap:12px}
+  header .brand{flex:1 1 auto;min-width:0}
+  header .menu{display:inline-flex;flex:0 0 auto;min-width:48px;min-height:46px}
+  header .navwrap nav{z-index:120;left:0;right:0;top:100%;width:100%;max-width:100%;max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:10px 18px 18px}
+  header .navwrap nav a{display:flex;align-items:center;min-height:48px;width:100%;padding:11px 8px;line-height:1.35;white-space:normal}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  .topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 14px;text-align:center;font-size:.72rem;line-height:1.45}
+  .topbar span{width:100%}
+  header .navwrap{min-height:62px;padding:8px 14px;gap:9px}
+  header .brand{gap:9px}
+  header .brand strong{font-size:.88rem;line-height:1.2}
+  header .brand small{font-size:.68rem;letter-spacing:.07em}
+  header .seal{width:42px;height:42px;flex:0 0 42px;border-radius:12px;font-size:.82rem}
+  header .menu{padding:8px 10px;border-radius:10px}
+  header .menu .menu-label{font-size:.7rem}
+  header .navwrap nav{padding:8px 14px 15px}
+
+  .hero{min-height:0!important;height:auto;padding-bottom:0;background-position:center,center,58% center}
+  .hero-inner{padding:clamp(76px,15vw,108px) 18px 24px}
+  .eyebrow{font-size:.66rem;letter-spacing:.09em;padding:7px 11px}
+  .hero h1{max-width:100%;margin:18px 0 13px;font-size:clamp(2.25rem,10.5vw,3.4rem);line-height:1.02;letter-spacing:-.04em}
+  .hero p{font-size:.98rem;line-height:1.6;margin-bottom:18px}
+  .hero .btn{display:flex;width:100%;min-height:46px;margin:8px 0;padding:12px 15px;text-align:center;line-height:1.35}
+  .cover-contact{position:relative;inset:auto;width:calc(100% - 28px);margin:0 auto 15px;padding:14px;grid-template-columns:1fr;gap:5px}
+  .cover-contact h2{font-size:.82rem;line-height:1.4}
+  .cover-contact p{font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
+  .home-access{width:calc(100% - 28px);margin:0 auto 18px;padding:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;border-radius:15px}
+  .home-access-heading{grid-column:1/-1;padding:0 0 4px}
+  .home-access-heading h2{font-size:1.12rem}
+  .home-access-heading p{font-size:.78rem}
+  .home-access-card{min-width:0;padding:12px 10px;gap:6px}
+  .home-access-card>span{width:32px;height:32px}
+  .home-access-card strong{font-size:.78rem;line-height:1.3}
+  .home-access-card small{font-size:.68rem;line-height:1.35}
+
+  main section{padding:48px 16px}
+  .container{width:100%;max-width:100%}
+  .page-view>.container>h2,main section h2{font-size:clamp(1.55rem,7vw,2rem);line-height:1.16}
+  .section-kicker{font-size:.68rem;letter-spacing:.1em;line-height:1.5}
+  .intro,.history-lead{font-size:.94rem;line-height:1.65;margin-bottom:22px}
+  .ner-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .ner-stat{min-width:0;padding:16px 13px;border-radius:13px}
+  .ner-stat strong{font-size:1.4rem}
+  .ner-stat h3{font-size:.9rem;line-height:1.35}
+  .ner-stat p{font-size:.8rem;line-height:1.5}
+  .about-grid{grid-template-columns:1fr;gap:20px}
+  .about-details{grid-template-columns:1fr;gap:12px}
+  .about-panel{padding:19px}
+  .values{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .value{min-width:0;padding:12px}
+  .history-timeline{gap:12px}
+  .history-item{grid-template-columns:58px minmax(0,1fr);gap:11px}
+  .history-timeline:before{left:28px}
+  .history-year{font-size:.7rem}
+  .history-card{min-width:0;padding:14px}
+  .history-card p{font-size:.86rem;line-height:1.55}
+  .history-note{padding:14px;font-size:.84rem}
+
+  .school-grid{grid-template-columns:1fr;gap:13px}
+  .school{min-width:0;padding:16px;min-height:0}
+  .school h3{min-height:0;font-size:1rem}
+  .training-grid{grid-template-columns:1fr;gap:13px}
+  .training-card{min-width:0;padding:18px;min-height:0}
+  .training-card h3{font-size:1rem;line-height:1.4}
+  .training-card p{font-size:.86rem;line-height:1.6}
+  .training-panel{padding:17px}
+  .resource-links{grid-template-columns:1fr;gap:12px}
+  .resource-link-card{min-width:0;align-items:flex-start;gap:12px;padding:15px}
+  .resource-link-icon{flex:0 0 42px;width:42px;height:42px}
+  .resource-link-card h3{font-size:.96rem;line-height:1.35}
+  .resource-link-card p{font-size:.83rem;line-height:1.55}
+  .resource-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .resource-actions .btn,.resource-link-card .btn{width:100%;margin:5px 0;text-align:center}
+  .contact-grid{grid-template-columns:1fr;gap:12px}
+  .contact-box{min-width:0;min-height:0;padding:18px}
+  .contact-box p{overflow-wrap:anywhere}
+  .gallery-grid{grid-template-columns:1fr;gap:13px}
+  .gallery-card img{width:100%;height:auto;max-height:320px;object-fit:cover}
+  .news-photo-grid{grid-template-columns:1fr;gap:12px}
+  .news-photo-grid .gallery-card{grid-template-columns:100px minmax(0,1fr);min-width:0}
+  .news-photo-grid .gallery-card img{width:100%;height:100%;min-height:105px;object-fit:cover}
+  .news-photo-grid .gallery-card figcaption{min-width:0;padding:11px}
+  .news-photo-grid .gallery-card h3{font-size:.86rem;line-height:1.35}
+  .news-photo-grid .gallery-card p{font-size:.75rem;line-height:1.4}
+
+  /* Los carruseles siguen desplazándose dentro de su propio contenedor. */
+  .ner-carousel-shell{width:100%;max-width:100%;overflow:hidden}
+  .ner-carousel-track{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:5px 2px 17px}
+  .ner-carousel-track>*{flex-basis:min(84vw,340px);min-width:0}
+  .ner-carousel-controls{display:none}
+  #centros .ner-flip,.ner-flip{max-width:100%}
+  #nerSchoolsMap{width:100%;height:clamp(300px,65vh,390px)}
+  .ner-map-section{padding:15px}
+  .ner-map-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ner-map-legend a,.ner-map-legend span{padding:9px;font-size:.75rem;overflow-wrap:anywhere}
+
+  footer.institutional-footer{padding:34px 17px 18px}
+  footer.institutional-footer .footer-inner .footer-main{grid-template-columns:1fr;gap:23px;padding-bottom:25px}
+  footer.institutional-footer .footer-brand{grid-column:auto}
+  footer.institutional-footer .footer-mark{align-items:flex-start;gap:10px}
+  footer.institutional-footer .footer-mark strong{font-size:.9rem;line-height:1.35}
+  footer.institutional-footer .footer-mark span{font-size:.72rem;line-height:1.4}
+  footer.institutional-footer .footer-brand>p{font-size:.84rem;line-height:1.6;margin-top:13px}
+  footer.institutional-footer .footer-column{gap:8px}
+  footer.institutional-footer .footer-column h2{font-size:.82rem}
+  footer.institutional-footer .footer-column a,footer.institutional-footer .footer-column p{font-size:.82rem;line-height:1.5}
+  footer.institutional-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:8px;padding-top:15px}
+  footer.institutional-footer .footer-bottom small{font-size:.72rem}
+
+  .whatsapp-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}
+  .facebook-float{right:70px;bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px}
+  .whatsapp-float .wa-label{display:none}
+  .whatsapp-float .wa-icon{font-size:1.55rem}
+  .skip-link:focus{top:10px}
+}
+@media(max-width:390px){
+  .topbar{font-size:.67rem;padding-inline:10px}
+  header .navwrap{padding-inline:11px}
+  header .brand strong{font-size:.82rem}
+  header .brand small{font-size:.64rem}
+  header .seal{width:39px;height:39px;flex-basis:39px}
+  header .menu{min-width:44px;padding-inline:8px}
+  .hero-inner{padding-inline:15px}
+  .home-access{width:calc(100% - 22px);padding:11px;gap:7px}
+  .home-access-card{padding:10px 8px}
+  main section{padding-inline:14px}
+  .ner-stats-grid,.values{grid-template-columns:1fr}
+  .history-item{grid-template-columns:52px minmax(0,1fr);gap:9px}
+  .history-timeline:before{left:25px}
+  .news-photo-grid .gallery-card{grid-template-columns:88px minmax(0,1fr)}
+  .ner-map-legend{grid-template-columns:1fr}
+  .resource-link-card{padding:13px}
+  footer.institutional-footer{padding-inline:14px}
+}
+@media(max-width:900px) and (orientation:landscape){
+  header .navwrap nav{max-height:calc(100vh - 65px);max-height:calc(100dvh - 65px)}
+  .hero-inner{padding-top:55px;padding-bottom:18px}
+  .hero h1{font-size:clamp(2rem,6vw,3rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
