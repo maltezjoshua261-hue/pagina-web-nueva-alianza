@@ -253,3 +253,44 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-act
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
+
+
+/* Navegación dinámica de módulos: transiciones ligeras sin pantallas superpuestas.
+   Conserva el sistema de vistas, enlaces y contenido; solo mejora la entrada visual. */
+@keyframes nerModuleReveal{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-view.active:not(#inicio){
+  animation:nerModuleReveal .38s cubic-bezier(.2,.7,.2,1) both;
+}
+.home-access-card{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transform:translateZ(0);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease;
+}
+.home-access-card>span{
+  transition:transform .24s ease,background .24s ease;
+}
+.home-access-card:hover>span,
+.home-access-card:focus-visible>span{
+  transform:scale(1.08) rotate(-4deg);
+  background:#ccecff;
+}
+.home-access-card:active{
+  transform:scale(.975);
+  box-shadow:0 3px 10px rgba(22,75,112,.12);
+}
+.home-access-card:focus-visible{
+  outline:3px solid rgba(216,91,145,.45);
+  outline-offset:3px;
+}
+.page-view:not(#inicio)>.container{
+  animation:nerModuleReveal .38s ease both;
+}
+@media(prefers-reduced-motion:reduce){
+  .page-view.active:not(#inicio),.page-view:not(#inicio)>.container{animation:none}
+  .home-access-card,.home-access-card>span{transition:none}
+}
