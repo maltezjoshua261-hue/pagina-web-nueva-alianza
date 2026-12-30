@@ -69,3 +69,32 @@
 @media(prefers-reduced-motion:reduce){
   .institutional-footer .footer-column a{transition:none}
 }
+
+
+/* Ajuste de identidad visual: pie institucional en celeste, no verde turquesa. */
+.institutional-footer{
+  color:#164b70;
+  background:linear-gradient(135deg,#dff3ff 0%,#c6eaff 56%,#a9dcf7 100%);
+  border-top:5px solid #d85b91;
+}
+.institutional-footer:before{
+  border-color:rgba(22,75,112,.12);
+  box-shadow:0 0 0 35px rgba(22,75,112,.035),0 0 0 70px rgba(22,75,112,.025);
+}
+.institutional-footer .footer-seal{
+  color:#164b70;
+  border-color:rgba(22,75,112,.25);
+  background:rgba(255,255,255,.48);
+}
+.institutional-footer .footer-mark strong{color:#164b70}
+.institutional-footer .footer-mark span,
+.institutional-footer .footer-brand>p,
+.institutional-footer .footer-column a,
+.institutional-footer .footer-column p{color:#315f7c}
+.institutional-footer .footer-column h2{color:#d85b91}
+.institutional-footer .footer-column a:hover,
+.institutional-footer .footer-column a:focus{color:#164b70}
+.institutional-footer .footer-bottom{border-top-color:rgba(22,75,112,.2)}
+.institutional-footer .footer-bottom small{color:#315f7c}
+.institutional-footer .footer-bottom a{color:#164b70}
+.institutional-footer a:focus-visible{outline-color:#d85b91}
