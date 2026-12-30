@@ -19,7 +19,7 @@
 .institutional-footer .footer-inner{position:relative;z-index:1;max-width:1100px;margin:auto}
 .institutional-footer .footer-main{
   display:grid;
-  grid-template-columns:1.35fr .85fr 1fr;
+  grid-template-columns:1.35fr .85fr;
   gap:42px;
   padding-bottom:38px;
 }
