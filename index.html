@@ -229,10 +229,12 @@
     .resource-link-card .btn{display:inline-flex;margin-top:12px;align-items:center;justify-content:center}
     .resource-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:14px}
     .resource-actions .btn{font-size:.82rem;padding:10px 14px}
-    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#168B50;color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#ec4899;color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;box-shadow:0 8px 24px rgba(236,72,153,.30);transition:transform .2s,box-shadow .2s}
+    .facebook-float{position:fixed;right:218px;bottom:22px;z-index:900;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ec4899;color:#fff;font:bold 30px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(236,72,153,.30);transition:transform .2s,box-shadow .2s}
+    .facebook-float:hover,.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(236,72,153,.38)}
     .whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
     .whatsapp-float .wa-icon{font-size:1.35rem;line-height:1}
-    @media(max-width:600px){.resource-links{grid-template-columns:1fr}.resource-link-card{align-items:flex-start;padding:18px}.whatsapp-float{right:14px;bottom:14px;padding:13px 15px}.whatsapp-float .wa-label{display:none}.whatsapp-float .wa-icon{font-size:1.65rem}}
+    @media(max-width:600px){.resource-links{grid-template-columns:1fr}.resource-link-card{align-items:flex-start;padding:18px}.whatsapp-float{right:14px;bottom:14px;padding:13px 15px}.facebook-float{right:82px;bottom:14px;width:48px;height:48px}.whatsapp-float .wa-label{display:none}.whatsapp-float .wa-icon{font-size:1.65rem}}
 
   
     /* Mapa de los centros educativos del NER */
@@ -730,6 +732,7 @@
       </div>
     </div></section>
   </main>
+  <a class="facebook-float" href="https://www.facebook.com/MaterialEducativoEsencial/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Facebook del NER Nueva Alianza" title="Visitar Facebook">f</a>
   <a class="whatsapp-float" href="https://wa.me/50587957080?text=Hola%2C%20me%20comunico%20con%20el%20NER%20Nueva%20Alianza." target="_blank" rel="noopener noreferrer" aria-label="Escribir al NER Nueva Alianza por WhatsApp al 8795 7080" title="Escribir por WhatsApp">
     <span class="wa-icon" aria-hidden="true">☏</span><span class="wa-label">WhatsApp · 8795 7080</span>
   </a>
