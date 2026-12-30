@@ -179,3 +179,59 @@
   });
   apply();
 })();
+
+/* Buscador general del portal: indexa las vistas institucionales sin alterar la biblioteca. */
+(function(){
+  "use strict";
+  const trigger=document.querySelector(".ner-global-search-trigger");
+  if(!trigger)return;
+  const dialog=document.createElement("dialog");
+  dialog.id="nerGlobalSearch";
+  dialog.className="ner-search-dialog";
+  dialog.setAttribute("aria-labelledby","nerSearchTitle");
+  dialog.innerHTML='<div class="ner-search-head"><div><span class="ner-search-kicker">PORTAL INSTITUCIONAL</span><h2 id="nerSearchTitle">¿Qué deseas encontrar?</h2></div><button type="button" class="ner-search-close" aria-label="Cerrar buscador">×</button></div><label class="ner-search-label" for="nerSearchInput">Buscar en todo el portal</label><input id="nerSearchInput" type="search" placeholder="Ej. centros educativos, inclusión, primaria..." autocomplete="off"><p class="ner-search-status" id="nerSearchStatus" aria-live="polite">Escribe una palabra o tema para comenzar.</p><div class="ner-search-results" id="nerSearchResults"></div><p class="ner-search-hint">Puedes buscar información institucional, noticias, modalidades y recursos.</p>';
+  document.body.appendChild(dialog);
+  const input=dialog.querySelector("#nerSearchInput");
+  const results=dialog.querySelector("#nerSearchResults");
+  const status=dialog.querySelector("#nerSearchStatus");
+  const normalize=value=>(value||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+  const index=Array.from(document.querySelectorAll(".page-view[id]")).map(view=>{
+    const heading=view.querySelector("h1,h2,h3");
+    const title=heading?heading.textContent.trim():view.id.replace(/-/g," ");
+    const intro=view.querySelector(".intro,p");
+    const description=intro?intro.textContent.trim():view.textContent.trim().replace(/\s+/g," ").slice(0,190);
+    const content=normalize(view.textContent+" "+view.id);
+    return {id:view.id,title,description,content};
+  });
+  function render(){
+    const query=normalize(input.value);
+    results.replaceChildren();
+    if(!query){status.textContent="Escribe una palabra o tema para comenzar.";return;}
+    const terms=query.split(" ").filter(Boolean);
+    const matches=index.map(item=>{
+      const score=terms.reduce((total,term)=>total+(item.content.includes(term)?(normalize(item.title).includes(term)?4:1):0),0);
+      return {...item,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,"es")).slice(0,9);
+    if(!matches.length){status.textContent="No encontramos coincidencias. Prueba con otras palabras.";return;}
+    status.textContent=matches.length+" resultado"+(matches.length===1?"":"s")+" encontrado"+(matches.length===1?"":"s")+".";
+    matches.forEach(item=>{
+      const link=document.createElement("a");
+      link.className="ner-search-result";
+      link.href="#"+item.id;
+      const title=document.createElement("strong");title.textContent=item.title;
+      const description=document.createElement("span");description.textContent=item.description;
+      const arrow=document.createElement("span");arrow.className="ner-search-arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="→";
+      link.append(title,description,arrow);results.append(link);
+    });
+  }
+  trigger.addEventListener("click",()=>{dialog.showModal();input.value="";render();window.setTimeout(()=>input.focus(),30);});
+  dialog.querySelector(".ner-search-close").addEventListener("click",()=>dialog.close());
+  input.addEventListener("input",render);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  results.addEventListener("click",event=>{if(event.target.closest("a"))dialog.close();});
+  document.addEventListener("keydown",event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+      event.preventDefault();if(!dialog.open)trigger.click();
+    }
+  });
+})();
