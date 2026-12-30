@@ -137,6 +137,12 @@
     .news-card-link>img{order:2;display:block;width:100%;height:220px!important;object-fit:cover}
     .news-card-link .news-content small{order:3;display:block;padding:15px 17px 17px;background:#f4f8f5;border-top:1px solid var(--line);color:var(--green);font-size:.82rem;letter-spacing:.045em}
     .news-card-link .news-content p,.news-card-link .news-content strong{display:none!important}
+    
+    /* La tarjeta de bachilleres es un enlace completo: no mostrar CTA adicional. */
+    #noticias .news-grid a.news-card-link[href="#bachilleres-2026"]::after{content:none!important;display:none!important}
+    #noticias .news-grid a.news-card-link[href="#bachilleres-2026"] .news-read-more,
+    #noticias .news-grid a.news-card-link[href="#bachilleres-2026"] .read-more,
+    #noticias .news-grid a.news-card-link[href="#bachilleres-2026"] .leer-noticia{display:none!important}
     /* Refuerzo: ocultar cualquier CTA antiguo o dinámico dentro de tarjetas de Noticias. */
     #noticias .news-grid .news-card-link button,#noticias .news-grid .news-card-link .btn,#noticias .news-grid .news-card-link [class*="cta"],#noticias .news-grid .news-card-link [class*="read-more"],#noticias .news-grid .news-card-link [class*="leer-noticia"]{display:none!important}
     .news-card-link .news-content small:after{content:"NER NUEVA ALIANZA";display:block;color:var(--navy);font-size:.76rem;font-weight:800;margin-top:3px}
