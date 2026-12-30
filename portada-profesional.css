@@ -597,3 +597,102 @@ nav a:hover:after,nav a:focus-visible:after,nav a.current:after{transform:scaleX
   nav a,.hero .btn{transition:none}
   nav a:after{transition:none}
 }
+
+
+/* Nueva identidad cromática institucional: azul marino-cielo, rosado y azul claro.
+   Capa final de presentación; no modifica contenido, enlaces ni funcionamiento. */
+:root{
+  --ner-navy:#164b70;
+  --ner-green:#287b68;
+  --ner-gold:#d9b36c;
+  --ner-blue:#1d628d;
+  --ner-pink:#d85b91;
+  --ner-button:#bfe6ff;
+  --ner-button-hover:#9bd7fa;
+}
+.topbar{
+  color:#f5fbff;
+  background:linear-gradient(100deg,#164b70 0%,#287eaa 52%,#164b70 100%);
+}
+header{
+  background:rgba(239,248,255,.98);
+  border-bottom:1px solid #c7e5f7;
+  box-shadow:0 7px 25px rgba(22,75,112,.12);
+}
+.seal{
+  background:linear-gradient(145deg,#164b70 5%,#3c91bd 100%);
+  border-color:#d8f0ff;
+}
+.brand strong{color:#164b70}
+.brand small{color:#397fa7}
+nav a{color:#164b70}
+nav a:after{background:#d85b91}
+nav a:hover,nav a:focus-visible{color:#d85b91}
+.hero{
+  background-image:
+    linear-gradient(90deg,rgba(10,35,60,.91) 0%,rgba(14,55,83,.76) 48%,rgba(14,55,83,.3) 100%),
+    linear-gradient(0deg,rgba(7,31,52,.66) 0%,transparent 58%),
+    url("imagenes/fondo.jpg.png");
+}
+.hero h1{color:#ffd4e6}
+.eyebrow:before{background:#f3a8c8;box-shadow:0 0 0 4px rgba(243,168,200,.18)}
+.cover-contact{border-left-color:#e78ab2}
+.cover-contact h2{color:#ffd4e6}
+.cover-contact a{color:#c5eaff}
+.home-access-heading>span{color:#d85b91}
+.home-access-heading h2{color:#164b70}
+.home-access-card{border-color:#d6eaf7;background:linear-gradient(150deg,#fff,#eff8ff)}
+.home-access-card>span{background:#dff2ff}
+.home-access-card strong{color:#164b70}
+.home-access-card:hover,.home-access-card:focus-visible{border-color:#8bc9ed;box-shadow:0 9px 22px rgba(22,75,112,.13)}
+/* Títulos de las secciones y tarjetas */
+.page-view>.container>h2,
+.page-view h2,
+.page-view h3,
+#centros h2,#centros .school-grid .school h3,
+#biblioteca h2,[id^="biblioteca-"] h2,
+#biblioteca .library-category h3,
+[id^="biblioteca-"] .training-panel h3,
+[id^="biblioteca-"] .library-material h3,
+#datos .coverage-card h3,
+.institutional-footer .footer-column h2{
+  color:#d85b91;
+}
+.page-view>.container>.section-kicker{color:#287eaa}
+.page-view>.container>.section-kicker:before{background:#d85b91}
+#noticias .news-content small{color:#287eaa}
+#contacto .contact-box a:not(.btn){color:#1d6f9d}
+/* Botones en azul claro, con contraste y estados interactivos */
+.btn,
+button,
+.ner-carousel-button,
+#centros .school-grid .school>.btn,
+#centros .school-grid .school .btn{
+  color:#164b70;
+  background:#bfe6ff;
+  border-color:#91cdeb;
+  box-shadow:0 5px 14px rgba(22,75,112,.10);
+}
+.btn:hover,button:hover,
+.btn:focus-visible,button:focus-visible,
+.ner-carousel-button:hover,.ner-carousel-button:focus-visible{
+  color:#123e5e;
+  background:#9bd7fa;
+  border-color:#70bde8;
+}
+.hero .btn-green{
+  color:#164b70;
+  background:linear-gradient(135deg,#c9ebff,#9bd7fa);
+  border:1px solid #a8dcf7;
+}
+.hero .btn-light{
+  color:#fff;
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.58);
+}
+.home-access-card{color:#164b70}
+.school .school-num{color:#164b70;background:linear-gradient(145deg,#dff2ff,#eff8ff)}
+.school-code{border-color:#c8e6f7;background:#eff8ff;color:#1d628d}
+@media(prefers-reduced-motion:reduce){
+  .btn,button,.ner-carousel-button{transition:none!important}
+}
