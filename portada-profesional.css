@@ -1224,3 +1224,57 @@ img,video,iframe,svg{
   #noticias .news-grid>.calendar-news-card,
   #noticias .news-grid>.news-card-link{transition:none!important}
 }
+
+
+/* Noticia principal · resumen editorial y llamada a lectura completa. */
+#noticias .calendar-news-card:first-child{
+  grid-template-rows:auto 1fr auto!important;
+}
+#noticias .calendar-news-card:first-child .calendar-news-title{
+  grid-column:2;
+  grid-row:1;
+}
+#noticias .calendar-news-card:first-child .calendar-news-summary{
+  grid-column:2;
+  grid-row:2;
+  align-self:start;
+  margin:0;
+  padding:0 25px 18px;
+  color:#526d7e;
+  font-size:.94rem;
+  line-height:1.7;
+}
+#noticias .calendar-news-card:first-child img{
+  grid-column:1;
+  grid-row:1/4;
+}
+#noticias .calendar-news-card:first-child .calendar-news-footer{
+  grid-column:2;
+  grid-row:3;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+#noticias .calendar-news-card:first-child .calendar-news-action{
+  display:inline-block;
+  margin-top:9px;
+  color:#164b70;
+  font-size:.82rem;
+  font-weight:900;
+}
+#noticias .calendar-news-card:first-child:hover .calendar-news-action,
+#noticias .calendar-news-card:first-child:focus-visible .calendar-news-action{
+  color:#d85b91;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media(max-width:600px){
+  #noticias .calendar-news-card:first-child .calendar-news-title{order:1}
+  #noticias .calendar-news-card:first-child img{order:2}
+  #noticias .calendar-news-card:first-child .calendar-news-summary{
+    order:3;
+    padding:0 18px 12px;
+    font-size:.9rem;
+  }
+  #noticias .calendar-news-card:first-child .calendar-news-footer{order:4}
+}
