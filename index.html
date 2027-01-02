@@ -142,6 +142,11 @@
     .strategy-article ol li{padding-left:5px;margin:0 0 7px;color:var(--ink)}
     .strategy-article .strategy-axis-list{background:#f4f8f5;border-left:4px solid var(--green);border-radius:12px;padding:18px 22px 18px 42px}
     .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .news-pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+    .news-pagination button{min-width:42px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .news-pagination button:hover,.news-pagination button[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+    .news-pagination button:disabled{opacity:.4;cursor:not-allowed}
+    .news-pagination-status{width:100%;text-align:center;color:var(--muted);font-size:.86rem;margin-top:4px}
     .news-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(23,59,77,.045)}
     .news-card-link{display:flex;flex-direction:column;position:relative;color:inherit;text-decoration:none;transition:transform .22s,box-shadow .22s,border-color .22s;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(23,59,77,.09)}
     .news-card-link:hover,.news-card-link:focus-visible{transform:translateY(-4px);box-shadow:0 15px 32px rgba(23,59,77,.15);border-color:#b7d0c1;outline-offset:4px}
@@ -493,6 +498,7 @@
           <article class="news-card"><div class="news-placeholder">🎓</div><div class="news-content"><small>Actividades</small><h3>Vida escolar</h3></div></article>
         </div>
       </div>
+      <nav class="news-pagination" id="newsPagination" aria-label="Paginación de noticias" hidden></nav>
     </div></section>
     <section class="page-view" id="noticias"><div class="container">
       <span class="section-kicker">Comunidad educativa</span><h2>Noticias y actividades</h2>
@@ -1007,5 +1013,43 @@
     })();
   </script>
   <script src="interacciones.js?v=20261229-5" defer></script>
+<script>
+    (function(){
+      const grid=document.querySelector("#noticias .news-grid");
+      const pagination=document.getElementById("newsPagination");
+      if(!grid||!pagination)return;
+      const cards=Array.from(grid.children).filter(el=>el.matches("a"));
+      const pageSize=10;
+      let currentPage=1;
+      const totalPages=Math.ceil(cards.length/pageSize);
+      if(cards.length<=pageSize){pagination.hidden=true;return;}
+      function render(){
+        cards.forEach((card,index)=>{card.hidden=Math.floor(index/pageSize)+1!==currentPage;});
+        pagination.innerHTML="";
+        const prev=document.createElement("button");
+        prev.type="button";prev.textContent="← Anterior";prev.disabled=currentPage===1;
+        prev.addEventListener("click",()=>{currentPage--;render();});
+        pagination.appendChild(prev);
+        for(let page=1;page<=totalPages;page++){
+          const button=document.createElement("button");
+          button.type="button";button.textContent=String(page);
+          if(page===currentPage)button.setAttribute("aria-current","page");
+          button.setAttribute("aria-label","Página "+page);
+          button.addEventListener("click",()=>{currentPage=page;render();});
+          pagination.appendChild(button);
+        }
+        const next=document.createElement("button");
+        next.type="button";next.textContent="Siguiente →";next.disabled=currentPage===totalPages;
+        next.addEventListener("click",()=>{currentPage++;render();});
+        pagination.appendChild(next);
+        const status=document.createElement("span");
+        status.className="news-pagination-status";
+        status.textContent="Página "+currentPage+" de "+totalPages+" · "+cards.length+" publicaciones";
+        pagination.appendChild(status);
+      }
+      pagination.hidden=false;
+      render();
+    })();
+  </script>
 </body>
 </html>
